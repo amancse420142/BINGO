@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: grievanceflow-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: USE_INMEMORY_DB
+        value: "false"
+      - key: AUTO_SEED_DEMO
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: grievanceflow-db
+          property: connectionString
+      - key: CORS_ORIGIN
+        value: "*"
+
+databases:
+  - name: grievanceflow-db
+    plan: free
+    databaseName: grievanceflow
+    user: grievanceflow
