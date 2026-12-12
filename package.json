@@ -2,6 +2,7 @@
   "name": "grievanceflow",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "GrievanceFlow (Team BINGO) — AI-powered multilingual civic grievance assistance, routing, and SLA tracking layer",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",
